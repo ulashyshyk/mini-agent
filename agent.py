@@ -1,14 +1,18 @@
 from openai import OpenAI
 import os
 from tools import TOOLS, TOOL_FUNCTIONS
+from skills import skills_for_system_prompt
 import json
 import readline
+from dotenv import load_dotenv
 
 AI_MODEL = "gemini-3.5-flash-lite"
 MAX_ITERATIONS = 15
 
 # Tools that change things on your machine need your OK first.
 NEEDS_PERMISSION = {"run_bash", "write_file"}
+
+load_dotenv()
 
 client = OpenAI(
     api_key=os.environ["GEMINI_API_KEY"],
@@ -65,8 +69,13 @@ def summarize_progress(messages):
 
 
 def run_agent(user_prompt):
+    system_prompt = (
+        "You are a coding assistant working in the current folder. "
+        "Use the tools to look at files and run commands instead of guessing.\n\n"
+        + skills_for_system_prompt()
+    )
     messages = [
-        {"role": "system", "content": "You are a coding assistant working in the current folder. Use the tools to look at files and run commands instead of guessing."},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
 

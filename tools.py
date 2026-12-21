@@ -11,6 +11,8 @@ Errors are not caught here on purpose: the agent loopcatches them and sends the 
 import subprocess
 from pathlib import Path
 
+from skills import load_skill, LOAD_SKILL_TOOL
+
 MAX_OUTPUT = 10_000  # characters; keeps huge files or logs from flooding the context
 
 
@@ -59,6 +61,7 @@ TOOL_FUNCTIONS = {
     "write_file": write_file,
     "list_dir": list_dir,
     "run_bash": run_bash,
+    "load_skill": load_skill,
 }
 
 # What the model sees, in OpenAI's tool format. The descriptions are prompts:
@@ -121,4 +124,5 @@ TOOLS = [
             },
         },
     },
+    LOAD_SKILL_TOOL,
 ]
