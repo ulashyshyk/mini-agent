@@ -19,5 +19,5 @@ def maximum(numbers):
 
 if __name__ == "__main__":
     data = [4, 8, 15, 16, 23, 42]
-    print("average:", average(data))  # should be 18.0
-    print("maximum:", maximum(data))  # should be 42
+    print("average:", average(data))  
+    print("maximum:", maximum(data))  
